@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Samuel Nikolas | Backend & Full Stack Developer</title>
-  <meta name="description" content="Portfólio de Samuel Nikolas com projetos full-stack em produção e foco forte em backend.">
+  <meta name="description" content="Portfólio de Samuel Nikolas com APIs, produtos web, automações e sistemas em produção usando Java, Python, React, TypeScript, Supabase e DevOps.">
   <meta property="og:title" content="Samuel Nikolas | Backend & Full Stack Developer">
-  <meta property="og:description" content="Albion Market API, Soul Surf, IAssis CRM e mais projetos em produção.">
+  <meta property="og:description" content="Albion Market, Soul Surf, IAssis, AssisPianos, ProjetoLoja e outros projetos com entrega real.">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -205,6 +205,7 @@
       letter-spacing: .04em;
       background: linear-gradient(145deg, rgba(15, 31, 47, 0.92), rgba(16, 40, 62, 0.92));
     }
+    .project-fallback.is-hidden { display: none; }
     .project-content { padding: .88rem; display: grid; gap: .48rem; }
     .project-meta { display: flex; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
     .pill {
@@ -445,14 +446,14 @@
         navContact: "Contato",
         heroBadge: "Disponível para remoto e híbrido",
         heroTitle: "Backend forte. Produto real. Entrega em produção.",
-        heroText: "Desenvolvedor Full Stack com foco em Java/Spring Boot e Python/FastAPI, unindo React/TypeScript e DevOps para construir soluções confiáveis em cloud.",
+        heroText: "Desenvolvedor Full Stack com base forte em backend, criando APIs, dashboards, sistemas internos e automações com Java/Spring Boot, Python/FastAPI, React/TypeScript e DevOps.",
         heroProjectsBtn: "Ver projetos",
         heroGithubBtn: "Abrir GitHub",
         heroResumeBtn: "Baixar CV (EN)",
         projectsTitle: "Projetos em Produção",
-        projectsSubtitle: "Baseado no seu currículo e GitHub: foco nos projetos com maior impacto de arquitetura, negócio e entrega.",
+        projectsSubtitle: "Baseado no GitHub e nos projetos locais: foco nos cases com maior impacto técnico, uso real e evolução recente.",
         stackTitle: "Stack aplicado no mundo real",
-        stackSubtitle: "Tecnologias usadas em produção para backend robusto, produto web/mobile e automação de infraestrutura.",
+        stackSubtitle: "Tecnologias usadas para backend robusto, produto web/mobile, automação de infraestrutura e sistemas operacionais com dados.",
         proofTitle: "Provas técnicas",
         proofSubtitle: "Dados ao vivo da API do GitHub para manter o portfólio sempre confiável e atualizado.",
         proofStatsTitle: "GitHub Live Stats",
@@ -470,6 +471,8 @@
         statusProduction: "Em Produção",
         statusClient: "Cliente Real",
         statusCase: "Case Study",
+        statusOps: "Sistema Operacional",
+        statusLiveSite: "Site em Produção",
         btnRepo: "Repositório",
         btnDemo: "Demo",
         btnPrivate: "Privado",
@@ -477,27 +480,27 @@
         githubLabels: { repos: "repositórios públicos", followers: "seguidores", stars: "estrelas totais", updated: "última atualização" },
         githubError: "Não foi possível carregar o GitHub agora.",
         kpis: [
-          { value: "5+", label: "Projetos em produção" },
+          { value: "33", label: "Repositórios públicos" },
           { value: "100k+", label: "Itens indexados" },
-          { value: "CI/CD", label: "GitHub Actions + IaC" },
-          { value: "3 clouds", label: "Vercel, Oracle, Supabase" }
+          { value: "2026", label: "Projetos recentes no ar" },
+          { value: "CI/CD", label: "Cloud, IaC e deploy" }
         ],
         signals: [
           { title: "Albion Market API", text: "FastAPI, JWT seguro, cache multi-região e OpenAPI." },
           { title: "Soul Surf", text: "Rede social full-stack com WebSocket e IaC (Terraform + Ansible)." },
-          { title: "IAssis CRM", text: "CRM + WhatsApp bot para cliente comercial real." },
-          { title: "Evolução atual", text: "Kubernetes, microsserviços e arquitetura orientada a eventos." }
+          { title: "IAssis + AssisPianos", text: "CRM, automação comercial e site em produção para negócio real." },
+          { title: "ProjetoLoja", text: "Sistema com Supabase, RLS, mensalidades, relatórios e exportação financeira." }
         ],
         stacks: [
           { title: "Backend", text: "Java 17+, Spring Boot, Spring Security, Python, FastAPI, SQLAlchemy, JWT, WebSocket/STOMP." },
-          { title: "Frontend", text: "React, TypeScript, Tailwind, TanStack Query, Recharts, i18next." },
-          { title: "DevOps", text: "Docker, Terraform, Ansible, GitHub Actions, Oracle Cloud, Vercel, AWS (base)." },
-          { title: "Arquitetura", text: "Clean Code, SOLID, Layered Architecture, testes com Jest/pytest e OpenAPI." }
+          { title: "Frontend", text: "React, TypeScript, Next.js, Vite, Tailwind, TanStack Query, Recharts, i18next." },
+          { title: "Dados & Cloud", text: "PostgreSQL, Supabase Auth/RLS, Docker, Terraform, Ansible, GitHub Actions, Oracle Cloud e Vercel." },
+          { title: "Arquitetura", text: "Clean Code, SOLID, Layered Architecture, OpenAPI, testes com Jest/pytest e fluxos seguros de auth." }
         ],
         insights: [
           { title: "Deploy do Soul Surf com Terraform + Ansible", text: "Mostrar provisionamento, automação e estratégia de rollback.", cta: "Rascunho pronto para publicar" },
-          { title: "JWT seguro com FastAPI + PBKDF2", text: "Fluxo de autenticação, hardening e verificação de e-mail em produção.", cta: "Rascunho auth flow + segurança" },
-          { title: "Dashboard Albion com TanStack Query", text: "Estratégia de cache e UX para dados de mercado em tempo real.", cta: "Rascunho performance + UX" }
+          { title: "RLS no Supabase para sistema interno", text: "Como proteger dados operacionais por perfil e reduzir risco no frontend.", cta: "Bom post para ProjetoLoja" },
+          { title: "JWT seguro com FastAPI + PBKDF2", text: "Fluxo de autenticação, hardening e verificação de e-mail em produção.", cta: "Rascunho auth flow + segurança" }
         ]
       },
       en: {
@@ -508,14 +511,14 @@
         navContact: "Contact",
         heroBadge: "Open to remote and hybrid roles",
         heroTitle: "Strong backend. Real products. Production delivery.",
-        heroText: "Full Stack Developer focused on Java/Spring Boot and Python/FastAPI, combining React/TypeScript and DevOps for reliable cloud solutions.",
+        heroText: "Full Stack Developer with a strong backend foundation, building APIs, dashboards, internal systems, and automations with Java/Spring Boot, Python/FastAPI, React/TypeScript, and DevOps.",
         heroProjectsBtn: "View projects",
         heroGithubBtn: "Open GitHub",
         heroResumeBtn: "Download Resume (EN)",
         projectsTitle: "Production Projects",
-        projectsSubtitle: "Based on your resume and GitHub, highlighting architecture, product impact, and delivery.",
+        projectsSubtitle: "Based on GitHub and local projects, highlighting technical depth, real usage, and recent delivery.",
         stackTitle: "Stack used in real delivery",
-        stackSubtitle: "Technologies used in production for robust backend systems, product delivery, and infrastructure automation.",
+        stackSubtitle: "Technologies used for robust backend systems, web/mobile products, infrastructure automation, and data-driven operations.",
         proofTitle: "Technical proof",
         proofSubtitle: "Live GitHub API data keeps the portfolio trustworthy and up to date.",
         proofStatsTitle: "GitHub Live Stats",
@@ -533,6 +536,8 @@
         statusProduction: "In Production",
         statusClient: "Real Client",
         statusCase: "Case Study",
+        statusOps: "Operations System",
+        statusLiveSite: "Live Website",
         btnRepo: "Repository",
         btnDemo: "Live Demo",
         btnPrivate: "Private",
@@ -540,27 +545,27 @@
         githubLabels: { repos: "public repositories", followers: "followers", stars: "total stars", updated: "last update" },
         githubError: "GitHub could not be loaded right now.",
         kpis: [
-          { value: "5+", label: "Production projects" },
+          { value: "33", label: "Public repositories" },
           { value: "100k+", label: "Indexed items" },
-          { value: "CI/CD", label: "GitHub Actions + IaC" },
-          { value: "3 clouds", label: "Vercel, Oracle, Supabase" }
+          { value: "2026", label: "Recent live projects" },
+          { value: "CI/CD", label: "Cloud, IaC, deploy" }
         ],
         signals: [
           { title: "Albion Market API", text: "FastAPI, secure JWT, multi-region cache, and OpenAPI docs." },
           { title: "Soul Surf", text: "Full-stack social platform with WebSocket and IaC." },
-          { title: "IAssis CRM", text: "CRM + WhatsApp bot built for a real business client." },
-          { title: "Current focus", text: "Kubernetes, microservices, and event-driven architecture." }
+          { title: "IAssis + AssisPianos", text: "CRM, business automation, and a live website for a real operation." },
+          { title: "ProjetoLoja", text: "Supabase system with RLS, monthly payments, reports, and finance export." }
         ],
         stacks: [
           { title: "Backend", text: "Java 17+, Spring Boot, Spring Security, Python, FastAPI, SQLAlchemy, JWT, WebSocket/STOMP." },
-          { title: "Frontend", text: "React, TypeScript, Tailwind, TanStack Query, Recharts, i18next." },
-          { title: "DevOps", text: "Docker, Terraform, Ansible, GitHub Actions, Oracle Cloud, Vercel, AWS (basic)." },
-          { title: "Architecture", text: "Clean Code, SOLID, Layered Architecture, Jest/pytest testing, and OpenAPI docs." }
+          { title: "Frontend", text: "React, TypeScript, Next.js, Vite, Tailwind, TanStack Query, Recharts, i18next." },
+          { title: "Data & Cloud", text: "PostgreSQL, Supabase Auth/RLS, Docker, Terraform, Ansible, GitHub Actions, Oracle Cloud, and Vercel." },
+          { title: "Architecture", text: "Clean Code, SOLID, Layered Architecture, OpenAPI, Jest/pytest testing, and secure auth flows." }
         ],
         insights: [
           { title: "Deploying Soul Surf with Terraform + Ansible", text: "Show provisioning, automation, and rollback strategy.", cta: "Draft ready to publish" },
-          { title: "Secure JWT with FastAPI + PBKDF2", text: "Authentication flow, hardening, and production email verification.", cta: "Draft auth flow + security" },
-          { title: "Albion dashboard with TanStack Query", text: "Caching and UX strategy for real-time market data.", cta: "Draft performance + UX" }
+          { title: "Supabase RLS for internal tools", text: "How to protect operational data by role and reduce frontend risk.", cta: "Strong ProjetoLoja article" },
+          { title: "Secure JWT with FastAPI + PBKDF2", text: "Authentication flow, hardening, and production email verification.", cta: "Draft auth flow + security" }
         ]
       }
     };
@@ -621,9 +626,45 @@
         }
       },
       {
+        status: "statusLiveSite",
+        metric: "Next 15",
+        video: "",
+        repo: "https://github.com/samuca2k18/AssisPianos",
+        demo: "https://assis-pianos.vercel.app/",
+        tech: ["Next.js", "TypeScript", "React 19", "Tailwind", "Framer Motion", "Vercel"],
+        pt: {
+          title: "AssisPianos Website",
+          desc: "Site institucional em produção para negócio real de pianos, com presença digital e captação via WhatsApp.",
+          points: ["Landing page moderna com catálogo, serviços, galeria e FAQ.", "SEO básico com robots/sitemap e assets otimizados.", "Componentização em Next.js para manutenção rápida do conteúdo."]
+        },
+        en: {
+          title: "AssisPianos Website",
+          desc: "Live business website for a real piano operation, focused on digital presence and WhatsApp lead capture.",
+          points: ["Modern landing page with catalog, services, gallery, and FAQ.", "Basic SEO with robots/sitemap and optimized assets.", "Next.js component structure for fast content maintenance."]
+        }
+      },
+      {
+        status: "statusOps",
+        metric: "Supabase RLS",
+        video: "",
+        repo: "https://github.com/samuca2k18/ProjetoLoja",
+        demo: "https://projeto-loja-self-six.vercel.app/",
+        tech: ["React", "Vite", "Supabase Auth", "PostgreSQL", "RLS", "XLSX"],
+        pt: {
+          title: "Controle de Mensalidades",
+          desc: "Sistema interno para escola de música controlar responsáveis, alunos, modalidades e pagamentos mensais.",
+          points: ["Login interno com Supabase Auth e acesso sem cadastro público.", "Pagamentos agrupados por família, histórico financeiro e pendências.", "Relatórios administrativos, estorno, correção de pagamento e exportação CSV/XLSX."]
+        },
+        en: {
+          title: "Tuition Control System",
+          desc: "Internal tool for a music school to manage guardians, students, enrollments, and monthly payments.",
+          points: ["Staff-only login with Supabase Auth and no public signup.", "Family-grouped payments, financial history, and pending-payment tracking.", "Admin reports, reversal/correction flows, and CSV/XLSX export."]
+        }
+      },
+      {
         status: "statusClient",
         metric: "CRM + WhatsApp",
-        video: "assets/piano_princess.mp4",
+        video: "",
         repo: "https://github.com/samuca2k18/Aissis_back",
         demo: "",
         tech: ["Python", "FastAPI", "PostgreSQL", "ReportLab", "Evolution API v2", "Docker"],
@@ -699,9 +740,10 @@
       el("projectsMount").innerHTML = PROJECTS.map((project, index) => {
         const copy = project[state.lang];
         const classes = index < 2 ? "project-card featured" : "project-card";
+        const fallbackMedia = `<div class="project-fallback">${safe(copy.title)}</div>`;
         const media = project.video
-          ? `<div class="project-media"><video src="${safe(project.video)}" autoplay muted loop playsinline preload="metadata"></video></div>`
-          : `<div class="project-media"><div class="project-fallback">${safe(copy.title)}</div></div>`;
+          ? `<div class="project-media"><video src="${safe(project.video)}" autoplay muted loop playsinline preload="metadata" onerror="this.style.display='none';this.nextElementSibling.classList.remove('is-hidden')"></video><div class="project-fallback is-hidden">${safe(copy.title)}</div></div>`
+          : `<div class="project-media">${fallbackMedia}</div>`;
 
         const repoBtn = project.repo
           ? `<a class="mini" href="${safe(project.repo)}" target="_blank" rel="noopener">${safe(t("btnRepo"))}</a>`
