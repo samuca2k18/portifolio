@@ -4,10 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Samuel Nikolas | Backend & Full Stack Developer</title>
-  <meta name="description" content="Portfólio de Samuel Nikolas com APIs, produtos web, automações e sistemas em produção usando Java, Python, React, TypeScript, Supabase e DevOps.">
+  <meta name="description" content="Portfólio de Samuel Nikolas: sistemas, sites e automações em produção para negócios reais, com Java, Python, React, TypeScript, Supabase e DevOps.">
+  <meta name="theme-color" content="#071019">
   <meta property="og:title" content="Samuel Nikolas | Backend & Full Stack Developer">
-  <meta property="og:description" content="Albion Market, Soul Surf, IAssis, AssisPianos, ProjetoLoja e outros projetos com entrega real.">
+  <meta property="og:description" content="Visita, Controle de Mensalidades, AssisPianos, IAssis, Soul Surf e outros projetos com entrega real.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://samuelnikolas.vercel.app/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -63,6 +65,13 @@
 
     .wrap { width: min(var(--max), calc(100% - 2rem)); margin: 0 auto; }
     a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; border-radius: 8px; }
+
+    .skip {
+      position: absolute; left: 1rem; top: -3rem; z-index: 50;
+      background: var(--accent); color: #fff; padding: .4rem .7rem; border-radius: 8px; font-weight: 700;
+    }
+    .skip:focus { top: .6rem; }
 
     header {
       position: sticky; top: 0; z-index: 30;
@@ -152,6 +161,8 @@
     }
     .btn:hover { border-color: var(--accent); background: rgba(255, 107, 61, 0.2); }
     .btn.primary { background: linear-gradient(120deg, var(--accent), #ff8b64); border-color: var(--accent); color: #fff; }
+    .btn.whats { background: #1f9d55; border-color: #1f9d55; color: #fff; }
+    .btn.whats:hover { background: #18864a; border-color: #18864a; }
 
     .hero-kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: .5rem; margin-top: .16rem; }
     .kpi {
@@ -163,16 +174,39 @@
     .kpi strong { display: block; color: var(--accent-2); font-size: 1.02rem; line-height: 1.25; }
     .kpi span { color: var(--muted); font: .66rem "JetBrains Mono", monospace; text-transform: uppercase; }
 
-    .hero-side { padding: .95rem; display: grid; gap: .58rem; }
+    .hero-side { padding: .95rem; display: grid; gap: .58rem; align-content: start; }
     .hero-side h3 { color: var(--muted); font: 700 .78rem "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .05em; }
     .signal {
       border: 1px solid var(--line);
       border-radius: 12px;
       padding: .62rem;
       background: rgba(255, 255, 255, 0.08);
+      display: block;
     }
+    a.signal:hover { border-color: var(--accent); }
     .signal b { display: block; font-size: .9rem; margin-bottom: .14rem; }
     .signal small { color: var(--muted); font-size: .77rem; }
+
+    /* Serviços para negócios */
+    .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; }
+    .service {
+      border: 1px solid var(--line); border-radius: 16px; background: var(--card);
+      box-shadow: var(--shadow); padding: .9rem; display: grid; gap: .45rem; align-content: start;
+    }
+    .service-icon {
+      width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center;
+      background: rgba(23, 199, 165, 0.14); border: 1px solid rgba(23, 199, 165, 0.45); color: var(--accent-2);
+    }
+    .service-icon svg { width: 20px; height: 20px; }
+    .service h3 { font-size: 1rem; line-height: 1.3; }
+    .service p { color: var(--muted); font-size: .84rem; }
+    .service .example { font: .68rem "JetBrains Mono", monospace; color: var(--muted); }
+    .service .example a { color: var(--accent-2); text-decoration: underline; text-underline-offset: 2px; }
+    .services-cta {
+      margin-top: .75rem; display: flex; align-items: center; justify-content: space-between; gap: .7rem; flex-wrap: wrap;
+      border: 1px dashed var(--line); border-radius: 14px; padding: .75rem .9rem; background: var(--bg-soft);
+    }
+    .services-cta p { color: var(--muted); font-size: .86rem; }
 
     .projects {
       display: grid; grid-template-columns: repeat(12, 1fr); gap: .75rem;
@@ -195,18 +229,56 @@
       background: linear-gradient(145deg, rgba(255, 107, 61, 0.24), rgba(23, 199, 165, 0.2));
       position: relative;
     }
-    .project-card.featured .project-media { border-bottom: 0; border-right: 1px solid var(--line); min-height: 220px; }
-    .project-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .project-card.featured .project-media { border-bottom: 0; border-right: 1px solid var(--line); min-height: 240px; }
+    .project-media video, .project-media img { width: 100%; height: 100%; object-fit: cover; display: block; position: absolute; inset: 0; }
     .project-fallback {
       position: absolute; inset: 0;
       display: grid; place-items: center;
       font: 700 .75rem "JetBrains Mono", monospace;
       text-transform: uppercase;
       letter-spacing: .04em;
+      color: #e9f5ff;
       background: linear-gradient(145deg, rgba(15, 31, 47, 0.92), rgba(16, 40, 62, 0.92));
     }
     .project-fallback.is-hidden { display: none; }
-    .project-content { padding: .88rem; display: grid; gap: .48rem; }
+
+    /* Mock de navegador para projetos sem vídeo/imagem */
+    .mock {
+      background:
+        radial-gradient(420px 220px at 85% 10%, color-mix(in srgb, var(--b2) 55%, transparent), transparent 70%),
+        linear-gradient(150deg, var(--b1), color-mix(in srgb, var(--b1) 55%, #050b12));
+      display: grid; place-items: center; padding: 1.2rem;
+    }
+    .mock-window {
+      width: min(100%, 420px);
+      border-radius: 12px; overflow: hidden;
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      transform: rotate(-1.2deg);
+      transition: transform .3s ease;
+    }
+    .project-card:hover .mock-window { transform: rotate(0deg) scale(1.02); }
+    .mock-bar {
+      display: flex; align-items: center; gap: .3rem; padding: .42rem .6rem;
+      background: #eef2f6; border-bottom: 1px solid #dde4ea;
+    }
+    .mock-bar i { width: 8px; height: 8px; border-radius: 999px; background: #cbd5df; }
+    .mock-bar span {
+      margin-left: .4rem; flex: 1; text-align: center;
+      font: .62rem "JetBrains Mono", monospace; color: #5c7083;
+      background: #fff; border-radius: 6px; padding: .1rem .4rem;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .mock-body { padding: .9rem 1rem 1rem; color: #10273b; display: grid; gap: .3rem; }
+    .mock-body b { font-size: 1.15rem; line-height: 1.2; color: var(--b1); }
+    .mock-body small { font-size: .78rem; color: #4e6a80; }
+    .mock-lines { display: grid; gap: .3rem; margin-top: .35rem; }
+    .mock-lines span { height: 7px; border-radius: 99px; background: #e3e9ef; }
+    .mock-lines span:nth-child(1) { width: 92%; }
+    .mock-lines span:nth-child(2) { width: 74%; }
+    .mock-lines span:nth-child(3) { width: 46%; background: var(--b2); opacity: .7; }
+
+    .project-content { padding: .88rem; display: grid; gap: .48rem; align-content: start; }
     .project-meta { display: flex; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
     .pill {
       font: 600 .65rem "JetBrains Mono", monospace; text-transform: uppercase;
@@ -220,6 +292,8 @@
       background: rgba(255, 107, 61, 0.16);
       color: #ff9b7d;
     }
+    html[data-theme="light"] .pill.metric { color: #b8431d; }
+    .pill.offline { border-color: var(--line); background: rgba(255, 255, 255, 0.06); color: var(--muted); }
     .project-title { font-size: 1.05rem; line-height: 1.3; }
     .project-desc { color: var(--muted); font-size: .84rem; }
     .project-list { display: grid; gap: .28rem; }
@@ -251,6 +325,8 @@
       color: var(--text);
     }
     .mini:hover { border-color: var(--accent); background: rgba(255, 107, 61, 0.2); }
+    .mini.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .mini.primary:hover { filter: brightness(1.08); }
     .mini[aria-disabled="true"] { opacity: .7; pointer-events: none; }
 
     .stack-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; }
@@ -278,31 +354,19 @@
     .repo-list { display: grid; gap: .45rem; }
     .repo {
       border: 1px solid var(--line); border-radius: 11px; background: rgba(255, 255, 255, 0.08);
-      padding: .56rem;
+      padding: .56rem; display: block;
     }
+    .repo:hover { border-color: var(--accent); }
     .repo-top { display: flex; justify-content: space-between; gap: .4rem; }
     .repo-top b { font-size: .85rem; }
     .repo-top i { font-style: normal; font: .64rem "JetBrains Mono", monospace; color: #ff9b7d; }
+    html[data-theme="light"] .repo-top i { color: #b8431d; }
     .repo p { color: var(--muted); font-size: .76rem; margin: .2rem 0 .34rem; }
     .repo-meta { display: flex; gap: .54rem; flex-wrap: wrap; color: var(--muted); font: .64rem "JetBrains Mono", monospace; }
     .loading {
       border: 1px dashed var(--line); border-radius: 10px; padding: .7rem; text-align: center;
       color: var(--muted); font: .74rem "JetBrains Mono", monospace; background: rgba(255, 255, 255, 0.08);
     }
-
-    .insights { display: grid; grid-template-columns: repeat(3, 1fr); gap: .58rem; }
-    .insight {
-      border: 1px solid var(--line); border-radius: 14px; background: var(--bg-soft);
-      box-shadow: var(--shadow); padding: .74rem; display: grid; gap: .34rem;
-    }
-    .insight .tag {
-      width: fit-content; border: 1px solid rgba(255, 107, 61, 0.45); border-radius: 999px;
-      color: #ff9b7d; background: rgba(255, 107, 61, 0.16);
-      padding: .17rem .42rem; font: .62rem "JetBrains Mono", monospace; text-transform: uppercase;
-    }
-    .insight b { font-size: .9rem; line-height: 1.3; }
-    .insight p { color: var(--muted); font-size: .79rem; }
-    .insight small { color: var(--muted); font-size: .74rem; }
 
     .contact {
       border: 1px solid var(--line); border-radius: 20px;
@@ -326,33 +390,47 @@
     }
     .reveal.show { opacity: 1; transform: translateY(0); }
 
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      h1 span { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .project-card, .mock-window { transition: none; }
+      .project-card:hover { transform: none; }
+    }
+
     @media (max-width: 980px) {
       .hero { grid-template-columns: 1fr; }
       .project-card, .project-card.featured { grid-column: span 12; display: flex; }
       .project-card.featured .project-media { border-right: 0; border-bottom: 1px solid var(--line); }
-      .stack-grid, .proof-layout, .insights { grid-template-columns: 1fr 1fr; }
+      .stack-grid, .proof-layout { grid-template-columns: 1fr 1fr; }
+      .services { grid-template-columns: 1fr; }
     }
     @media (max-width: 760px) {
-      .stack-grid, .proof-layout, .insights, .live-stats, .hero-kpis { grid-template-columns: 1fr; }
+      .stack-grid, .proof-layout, .live-stats, .hero-kpis { grid-template-columns: 1fr; }
+      .hero-kpis { grid-template-columns: 1fr 1fr; }
+      nav { order: 3; width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: .4rem; }
+      .nav-link { white-space: nowrap; }
       footer { flex-direction: column; }
     }
   </style>
+  <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
 </head>
 <body>
+  <a class="skip" href="#projects" data-i18n="skipLink">Pular para os projetos</a>
   <div class="bg-grid" aria-hidden="true"></div>
   <header id="header">
     <div class="wrap top">
       <a href="#top" class="brand"><span></span><span>SAMUEL NIKOLAS</span></a>
-      <nav>
+      <nav aria-label="Seções">
         <a class="nav-link" href="#projects" data-i18n="navProjects">Projetos</a>
+        <a class="nav-link" href="#services" data-i18n="navServices">Serviços</a>
         <a class="nav-link" href="#stack" data-i18n="navStack">Stack</a>
-        <a class="nav-link" href="#proof" data-i18n="navProof">Provas</a>
-        <a class="nav-link" href="#insights" data-i18n="navInsights">Conteúdo</a>
+        <a class="nav-link" href="#proof" data-i18n="navProof">GitHub</a>
         <a class="nav-link" href="#contact" data-i18n="navContact">Contato</a>
       </nav>
       <div class="top-actions">
         <button id="langBtn" class="top-btn" type="button">EN</button>
-        <button id="themeBtn" class="top-btn" type="button">Light</button>
+        <button id="themeBtn" class="top-btn" type="button">Claro</button>
       </div>
     </div>
   </header>
@@ -360,9 +438,9 @@
   <main id="top" class="wrap">
     <section class="hero reveal">
       <article class="panel hero-main">
-        <span class="hero-badge" data-i18n="heroBadge">Disponível para remoto e híbrido</span>
+        <span class="hero-badge" data-i18n="heroBadge">Disponível para remoto, híbrido e projetos</span>
         <h1><span data-i18n="heroTitle">Backend forte. Produto real. Entrega em produção.</span></h1>
-        <p data-i18n="heroText">Desenvolvedor Full Stack com foco em Java/Spring Boot e Python/FastAPI, unindo React/TypeScript e DevOps para construir soluções confiáveis em cloud.</p>
+        <p data-i18n="heroText">Desenvolvedor Full Stack com base forte em backend, criando APIs, dashboards, sistemas internos e automações com Java/Spring Boot, Python/FastAPI, React/TypeScript e DevOps.</p>
         <div class="hero-actions">
           <a class="btn primary" href="#projects" data-i18n="heroProjectsBtn">Ver projetos</a>
           <a class="btn" href="https://github.com/samuca2k18" target="_blank" rel="noopener" data-i18n="heroGithubBtn">Abrir GitHub</a>
@@ -376,27 +454,39 @@
     <section id="projects" class="reveal">
       <div class="head">
         <h2 data-i18n="projectsTitle">Projetos em Produção</h2>
-        <p data-i18n="projectsSubtitle">Baseado no seu currículo e GitHub: foco nos projetos com maior impacto de arquitetura, negócio e entrega.</p>
+        <p data-i18n="projectsSubtitle">Sistemas que estão no ar e sendo usados, do produto SaaS ao sistema interno de cliente real.</p>
       </div>
       <div class="projects" id="projectsMount"></div>
+    </section>
+
+    <section id="services" class="reveal">
+      <div class="head">
+        <h2 data-i18n="servicesTitle">Para negócios: o que eu entrego</h2>
+        <p data-i18n="servicesSubtitle">Sistemas e sites sob medida para pequenas empresas, com suporte depois da entrega.</p>
+      </div>
+      <div class="services" id="servicesMount"></div>
+      <div class="services-cta">
+        <p data-i18n="servicesCtaText">Tem um processo que ainda vive em caderno, planilha ou conversa de WhatsApp? Me conta como funciona hoje.</p>
+        <a class="btn whats" id="servicesWhats" href="https://wa.me/558596491948" target="_blank" rel="noopener" data-i18n="servicesCtaBtn">Pedir orçamento no WhatsApp</a>
+      </div>
     </section>
 
     <section id="stack" class="reveal">
       <div class="head">
         <h2 data-i18n="stackTitle">Stack aplicado no mundo real</h2>
-        <p data-i18n="stackSubtitle">Tecnologias usadas em produção para backend robusto, produto web/mobile e automação de infraestrutura.</p>
+        <p data-i18n="stackSubtitle">Tecnologias usadas para backend robusto, produto web/mobile, automação de infraestrutura e sistemas operacionais com dados.</p>
       </div>
       <div class="stack-grid" id="stackMount"></div>
     </section>
 
     <section id="proof" class="reveal">
       <div class="head">
-        <h2 data-i18n="proofTitle">Provas técnicas</h2>
-        <p data-i18n="proofSubtitle">Dados ao vivo da API do GitHub para manter o portfólio sempre confiável e atualizado.</p>
+        <h2 data-i18n="proofTitle">GitHub ao vivo</h2>
+        <p data-i18n="proofSubtitle">Dados direto da API do GitHub, atualizados a cada visita.</p>
       </div>
       <div class="proof-layout">
         <article class="box">
-          <h3 data-i18n="proofStatsTitle">GitHub Live Stats</h3>
+          <h3 data-i18n="proofStatsTitle">Números</h3>
           <div class="live-stats" id="liveStats"><div class="loading" data-i18n="loadingGithub">Carregando GitHub...</div></div>
         </article>
         <article class="box">
@@ -406,21 +496,13 @@
       </div>
     </section>
 
-    <section id="insights" class="reveal">
-      <div class="head">
-        <h2 data-i18n="insightsTitle">Conteúdo para autoridade e SEO</h2>
-        <p data-i18n="insightsSubtitle">Sugestões de posts técnicos para reforçar posicionamento como backend/full-stack sênior de entrega real.</p>
-      </div>
-      <div class="insights" id="insightsMount"></div>
-    </section>
-
     <section id="contact" class="reveal">
       <article class="contact">
         <h2 data-i18n="contactTitle">Vamos construir algo sólido juntos</h2>
-        <p data-i18n="contactSubtitle">Aberto para oportunidades backend/full-stack, produtos SaaS e desafios de arquitetura, performance e cloud.</p>
+        <p data-i18n="contactSubtitle">Aberto para vagas backend/full-stack, projetos sob medida para empresas e produtos SaaS.</p>
         <div class="contact-actions">
-          <a class="mini" href="mailto:samucanikolas3@gmail.com?subject=Portfolio%20Contact" data-i18n="contactEmail">E-mail</a>
-          <a class="mini" href="https://wa.me/558596491948" target="_blank" rel="noopener" data-i18n="contactWhats">WhatsApp</a>
+          <a class="mini" href="mailto:samucanikolas3@gmail.com?subject=Contato%20pelo%20portf%C3%B3lio" data-i18n="contactEmail">E-mail</a>
+          <a class="mini" id="contactWhats" href="https://wa.me/558596491948" target="_blank" rel="noopener" data-i18n="contactWhats">WhatsApp</a>
           <a class="mini" href="https://www.linkedin.com/in/samuel-nikolas-600b78275/" target="_blank" rel="noopener">LinkedIn</a>
           <a class="mini" href="https://github.com/samuca2k18" target="_blank" rel="noopener">GitHub</a>
         </div>
@@ -436,182 +518,268 @@
 
   <script>
     const GH_USER = "samuca2k18";
+    const WHATSAPP = "558596491948";
+
+    const ICONS = {
+      site: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M7 6.5h.01M10 6.5h.01"/></svg>',
+      money: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/><path d="M7 15h3"/></svg>',
+      check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>'
+    };
 
     const I18N = {
       pt: {
+        skipLink: "Pular para os projetos",
         navProjects: "Projetos",
+        navServices: "Serviços",
         navStack: "Stack",
-        navProof: "Provas",
-        navInsights: "Conteúdo",
+        navProof: "GitHub",
         navContact: "Contato",
-        heroBadge: "Disponível para remoto e híbrido",
+        themeLight: "Claro",
+        themeDark: "Escuro",
+        themeAria: "Trocar tema claro/escuro",
+        langAria: "Mudar idioma para inglês",
+        heroBadge: "Disponível para remoto, híbrido e projetos",
         heroTitle: "Backend forte. Produto real. Entrega em produção.",
         heroText: "Desenvolvedor Full Stack com base forte em backend, criando APIs, dashboards, sistemas internos e automações com Java/Spring Boot, Python/FastAPI, React/TypeScript e DevOps.",
         heroProjectsBtn: "Ver projetos",
         heroGithubBtn: "Abrir GitHub",
         heroResumeBtn: "Baixar CV (EN)",
+        heroSideTitle: "No ar agora",
         projectsTitle: "Projetos em Produção",
-        projectsSubtitle: "Baseado no GitHub e nos projetos locais: foco nos cases com maior impacto técnico, uso real e evolução recente.",
+        projectsSubtitle: "Sistemas que estão no ar e sendo usados, do produto SaaS ao sistema interno de cliente real.",
+        servicesTitle: "Para negócios: o que eu entrego",
+        servicesSubtitle: "Sistemas e sites sob medida para pequenas empresas, com suporte depois da entrega.",
+        servicesCtaText: "Tem um processo que ainda vive em caderno, planilha ou conversa de WhatsApp? Me conta como funciona hoje.",
+        servicesCtaBtn: "Pedir orçamento no WhatsApp",
+        whatsMessage: "Olá, Samuel! Vi seu portfólio e quero conversar sobre um projeto.",
+        exampleLabel: "Em uso:",
         stackTitle: "Stack aplicado no mundo real",
         stackSubtitle: "Tecnologias usadas para backend robusto, produto web/mobile, automação de infraestrutura e sistemas operacionais com dados.",
-        proofTitle: "Provas técnicas",
-        proofSubtitle: "Dados ao vivo da API do GitHub para manter o portfólio sempre confiável e atualizado.",
-        proofStatsTitle: "GitHub Live Stats",
+        proofTitle: "GitHub ao vivo",
+        proofSubtitle: "Dados direto da API do GitHub, atualizados a cada visita.",
+        proofStatsTitle: "Números",
         proofReposTitle: "Repositórios recentes",
         loadingGithub: "Carregando GitHub...",
         loadingRepos: "Consultando repositórios...",
-        insightsTitle: "Conteúdo para autoridade e SEO",
-        insightsSubtitle: "Sugestões de posts técnicos para reforçar posicionamento como backend/full-stack sênior de entrega real.",
         contactTitle: "Vamos construir algo sólido juntos",
-        contactSubtitle: "Aberto para oportunidades backend/full-stack, produtos SaaS e desafios de arquitetura, performance e cloud.",
+        contactSubtitle: "Aberto para vagas backend/full-stack, projetos sob medida para empresas e produtos SaaS.",
         contactEmail: "E-mail",
         contactWhats: "WhatsApp",
         contactNote: "Fortaleza, CE - Brasil | Disponibilidade imediata para remoto/híbrido",
         footerText: "Backend • Full Stack • DevOps • Vercel",
         statusProduction: "Em Produção",
+        statusSaas: "Produto SaaS",
         statusClient: "Cliente Real",
         statusCase: "Case Study",
-        statusOps: "Sistema Operacional",
+        statusOps: "Sistema Interno",
         statusLiveSite: "Site em Produção",
         btnRepo: "Repositório",
-        btnDemo: "Demo",
-        btnPrivate: "Privado",
+        btnDemo: "Ver no ar",
+        btnPrivate: "Código privado",
         noDescription: "Sem descrição.",
         githubLabels: { repos: "repositórios públicos", followers: "seguidores", stars: "estrelas totais", updated: "última atualização" },
         githubError: "Não foi possível carregar o GitHub agora.",
+        kpiRepos: "Repositórios públicos",
         kpis: [
-          { value: "33", label: "Repositórios públicos" },
-          { value: "100k+", label: "Itens indexados" },
-          { value: "2026", label: "Projetos recentes no ar" },
+          { value: "5", label: "Sistemas no ar" },
+          { value: "2", label: "Clientes reais atendidos" },
           { value: "CI/CD", label: "Cloud, IaC e deploy" }
         ],
         signals: [
-          { title: "Albion Market API", text: "FastAPI, JWT seguro, cache multi-região e OpenAPI." },
-          { title: "Soul Surf", text: "Rede social full-stack com WebSocket e IaC (Terraform + Ansible)." },
-          { title: "IAssis + AssisPianos", text: "CRM, automação comercial e site em produção para negócio real." },
-          { title: "ProjetoLoja", text: "Sistema com Supabase, RLS, mensalidades, relatórios e exportação financeira." }
+          { title: "Visita", text: "SaaS de orçamento por link: o cliente aprova pelo WhatsApp e paga no PIX.", href: "https://visita-tecnico.vercel.app/" },
+          { title: "Controle de Mensalidades", text: "Sistema interno de escola de música com Supabase, RLS e relatórios.", href: "#projects" },
+          { title: "IAssis + AssisPianos", text: "CRM, bot de WhatsApp e site em produção para negócio real.", href: "https://www.assispianos.com.br/" },
+          { title: "Soul Surf", text: "Rede social full-stack com WebSocket e IaC (Terraform + Ansible).", href: "https://soul-surf-pa-2.vercel.app/" }
+        ],
+        services: [
+          { icon: "site", title: "Site profissional com WhatsApp", text: "Página rápida, que aparece no Google, com serviços, galeria, perguntas frequentes e botão direto para o WhatsApp.", example: "Assis Pianos", href: "https://www.assispianos.com.br/" },
+          { icon: "money", title: "Controle de mensalidades", text: "Alunos, responsáveis, cobranças do mês, pendências e relatórios. Para escolas de música, dança, idiomas e academias.", example: "escola de música (uso interno)", href: "" },
+          { icon: "check", title: "Orçamento aprovado por link", text: "Para técnicos e prestadores: monte o orçamento no celular, o cliente aprova pelo link e já vê o PIX.", example: "Visita", href: "https://visita-tecnico.vercel.app/" }
         ],
         stacks: [
           { title: "Backend", text: "Java 17+, Spring Boot, Spring Security, Python, FastAPI, SQLAlchemy, JWT, WebSocket/STOMP." },
           { title: "Frontend", text: "React, TypeScript, Next.js, Vite, Tailwind, TanStack Query, Recharts, i18next." },
           { title: "Dados & Cloud", text: "PostgreSQL, Supabase Auth/RLS, Docker, Terraform, Ansible, GitHub Actions, Oracle Cloud e Vercel." },
           { title: "Arquitetura", text: "Clean Code, SOLID, Layered Architecture, OpenAPI, testes com Jest/pytest e fluxos seguros de auth." }
-        ],
-        insights: [
-          { title: "Deploy do Soul Surf com Terraform + Ansible", text: "Mostrar provisionamento, automação e estratégia de rollback.", cta: "Rascunho pronto para publicar" },
-          { title: "RLS no Supabase para sistema interno", text: "Como proteger dados operacionais por perfil e reduzir risco no frontend.", cta: "Bom post para ProjetoLoja" },
-          { title: "JWT seguro com FastAPI + PBKDF2", text: "Fluxo de autenticação, hardening e verificação de e-mail em produção.", cta: "Rascunho auth flow + segurança" }
         ]
       },
       en: {
+        skipLink: "Skip to projects",
         navProjects: "Projects",
+        navServices: "Services",
         navStack: "Stack",
-        navProof: "Proof",
-        navInsights: "Content",
+        navProof: "GitHub",
         navContact: "Contact",
-        heroBadge: "Open to remote and hybrid roles",
+        themeLight: "Light",
+        themeDark: "Dark",
+        themeAria: "Toggle light/dark theme",
+        langAria: "Switch language to Portuguese",
+        heroBadge: "Open to remote, hybrid and freelance work",
         heroTitle: "Strong backend. Real products. Production delivery.",
         heroText: "Full Stack Developer with a strong backend foundation, building APIs, dashboards, internal systems, and automations with Java/Spring Boot, Python/FastAPI, React/TypeScript, and DevOps.",
         heroProjectsBtn: "View projects",
         heroGithubBtn: "Open GitHub",
         heroResumeBtn: "Download Resume (EN)",
+        heroSideTitle: "Live right now",
         projectsTitle: "Production Projects",
-        projectsSubtitle: "Based on GitHub and local projects, highlighting technical depth, real usage, and recent delivery.",
+        projectsSubtitle: "Systems that are live and in use, from a SaaS product to a real client's internal tool.",
+        servicesTitle: "For businesses: what I deliver",
+        servicesSubtitle: "Custom systems and websites for small businesses, with support after delivery.",
+        servicesCtaText: "Is one of your processes still living in a notebook, a spreadsheet or WhatsApp chats? Tell me how it works today.",
+        servicesCtaBtn: "Ask for a quote on WhatsApp",
+        whatsMessage: "Hi Samuel! I saw your portfolio and would like to talk about a project.",
+        exampleLabel: "In use:",
         stackTitle: "Stack used in real delivery",
         stackSubtitle: "Technologies used for robust backend systems, web/mobile products, infrastructure automation, and data-driven operations.",
-        proofTitle: "Technical proof",
-        proofSubtitle: "Live GitHub API data keeps the portfolio trustworthy and up to date.",
-        proofStatsTitle: "GitHub Live Stats",
+        proofTitle: "Live GitHub",
+        proofSubtitle: "Data straight from the GitHub API, refreshed on every visit.",
+        proofStatsTitle: "Numbers",
         proofReposTitle: "Recent repositories",
         loadingGithub: "Loading GitHub...",
         loadingRepos: "Checking repositories...",
-        insightsTitle: "Content for authority and SEO",
-        insightsSubtitle: "Technical post ideas to strengthen your backend/full-stack positioning with real delivery.",
         contactTitle: "Let's build something solid together",
-        contactSubtitle: "Open to backend/full-stack opportunities, SaaS products, and architecture/performance/cloud challenges.",
+        contactSubtitle: "Open to backend/full-stack roles, custom projects for businesses, and SaaS products.",
         contactEmail: "Email",
         contactWhats: "WhatsApp",
         contactNote: "Fortaleza, CE - Brazil | Immediate remote/hybrid availability",
         footerText: "Backend • Full Stack • DevOps • Vercel",
         statusProduction: "In Production",
+        statusSaas: "SaaS Product",
         statusClient: "Real Client",
         statusCase: "Case Study",
-        statusOps: "Operations System",
+        statusOps: "Internal System",
         statusLiveSite: "Live Website",
         btnRepo: "Repository",
-        btnDemo: "Live Demo",
-        btnPrivate: "Private",
+        btnDemo: "Open live",
+        btnPrivate: "Private code",
         noDescription: "No description.",
         githubLabels: { repos: "public repositories", followers: "followers", stars: "total stars", updated: "last update" },
         githubError: "GitHub could not be loaded right now.",
+        kpiRepos: "Public repositories",
         kpis: [
-          { value: "33", label: "Public repositories" },
-          { value: "100k+", label: "Indexed items" },
-          { value: "2026", label: "Recent live projects" },
+          { value: "5", label: "Systems live" },
+          { value: "2", label: "Real clients served" },
           { value: "CI/CD", label: "Cloud, IaC, deploy" }
         ],
         signals: [
-          { title: "Albion Market API", text: "FastAPI, secure JWT, multi-region cache, and OpenAPI docs." },
-          { title: "Soul Surf", text: "Full-stack social platform with WebSocket and IaC." },
-          { title: "IAssis + AssisPianos", text: "CRM, business automation, and a live website for a real operation." },
-          { title: "ProjetoLoja", text: "Supabase system with RLS, monthly payments, reports, and finance export." }
+          { title: "Visita", text: "Quote-by-link SaaS: the customer approves on WhatsApp and pays via PIX.", href: "https://visita-tecnico.vercel.app/" },
+          { title: "Tuition Control", text: "Music school internal system with Supabase, RLS, and reports.", href: "#projects" },
+          { title: "IAssis + AssisPianos", text: "CRM, WhatsApp bot, and a live website for a real business.", href: "https://www.assispianos.com.br/" },
+          { title: "Soul Surf", text: "Full-stack social platform with WebSocket and IaC.", href: "https://soul-surf-pa-2.vercel.app/" }
+        ],
+        services: [
+          { icon: "site", title: "Business website with WhatsApp", text: "Fast page that shows up on Google, with services, gallery, FAQ, and a direct WhatsApp button.", example: "Assis Pianos", href: "https://www.assispianos.com.br/" },
+          { icon: "money", title: "Tuition control", text: "Students, guardians, monthly charges, pending payments, and reports. For music, dance, language schools and gyms.", example: "music school (internal use)", href: "" },
+          { icon: "check", title: "Quotes approved by link", text: "For technicians and service providers: build the quote on the phone, the customer approves by link and sees the PIX key.", example: "Visita", href: "https://visita-tecnico.vercel.app/" }
         ],
         stacks: [
           { title: "Backend", text: "Java 17+, Spring Boot, Spring Security, Python, FastAPI, SQLAlchemy, JWT, WebSocket/STOMP." },
           { title: "Frontend", text: "React, TypeScript, Next.js, Vite, Tailwind, TanStack Query, Recharts, i18next." },
           { title: "Data & Cloud", text: "PostgreSQL, Supabase Auth/RLS, Docker, Terraform, Ansible, GitHub Actions, Oracle Cloud, and Vercel." },
           { title: "Architecture", text: "Clean Code, SOLID, Layered Architecture, OpenAPI, Jest/pytest testing, and secure auth flows." }
-        ],
-        insights: [
-          { title: "Deploying Soul Surf with Terraform + Ansible", text: "Show provisioning, automation, and rollback strategy.", cta: "Draft ready to publish" },
-          { title: "Supabase RLS for internal tools", text: "How to protect operational data by role and reduce frontend risk.", cta: "Strong ProjetoLoja article" },
-          { title: "Secure JWT with FastAPI + PBKDF2", text: "Authentication flow, hardening, and production email verification.", cta: "Draft auth flow + security" }
         ]
       }
     };
 
+    // Para trocar o mock por uma imagem real, coloque o arquivo em assets/ e preencha "image".
     const PROJECTS = [
       {
-        status: "statusProduction",
-        metric: "100k+ items",
-        video: "assets/market_albion.mp4",
-        repo: "https://github.com/samuca2k18/Market_Albion_Online",
-        demo: "https://albion-market-ai.online/",
-        tech: ["Python", "FastAPI", "PostgreSQL", "JWT", "Alembic", "OpenAPI"],
+        status: "statusSaas",
+        metric: "PIX + WhatsApp",
+        image: "",
+        video: "",
+        mock: { b1: "#0e6f7f", b2: "#16a34a", domain: "visita-tecnico.vercel.app" },
+        repos: [{ label: "", url: "https://github.com/samuca2k18/visita-tecnico" }],
+        demo: "https://visita-tecnico.vercel.app/",
+        tech: ["Next.js 14", "React", "Supabase", "PostgreSQL", "RLS", "QR PIX"],
         pt: {
-          title: "Albion Market API",
-          desc: "API profissional para monitorar preços do Albion Online em tempo real.",
-          points: ["JWT + PBKDF2 com verificação obrigatória de e-mail.", "Suporte multi-região com cache TTL.", "Alertas inteligentes por preço alvo e histórico."]
+          title: "Visita",
+          tagline: "Orçamento no WhatsApp, aprovado em um toque.",
+          desc: "SaaS para técnicos e prestadores de serviço: o orçamento sai do celular e o cliente aprova pelo link, sem baixar app.",
+          points: ["Técnico monta o orçamento e manda o link pelo WhatsApp.", "Cliente aprova ou recusa e já vê o PIX copia e cola com QR.", "Agenda do dia, relatório do mês, PDF com logo e headers de segurança (CSP, HSTS)."]
         },
         en: {
-          title: "Albion Market API",
-          desc: "Production API for real-time Albion Online market monitoring.",
-          points: ["JWT + PBKDF2 with mandatory email verification.", "Multi-region support with TTL cache.", "Smart alerts based on target price and history."]
+          title: "Visita",
+          tagline: "WhatsApp quotes, approved in one tap.",
+          desc: "SaaS for technicians and service providers: quotes are built on the phone and the customer approves by link, no app install.",
+          points: ["The technician builds the quote and sends the link on WhatsApp.", "The customer approves or declines and sees a PIX copy-paste code with QR.", "Daily agenda, monthly report, branded PDF, and security headers (CSP, HSTS)."]
         }
       },
       {
-        status: "statusProduction",
-        metric: "i18n PT/EN",
-        video: "assets/market_albion.mp4",
-        repo: "https://github.com/samuca2k18/Front_Market_Albion",
-        demo: "https://front-market-albion.vercel.app/",
-        tech: ["React", "TypeScript", "Tailwind", "TanStack Query", "Recharts"],
+        status: "statusOps",
+        metric: "Supabase RLS",
+        image: "",
+        video: "",
+        mock: { b1: "#1f6f55", b2: "#86efac", domain: "mensalidades · escola de música" },
+        repos: [{ label: "", url: "https://github.com/samuca2k18/ProjetoLoja" }],
+        demo: "https://projeto-loja-self-six.vercel.app/",
+        tech: ["React 19", "Vite", "Supabase Auth", "PostgreSQL", "RLS", "Vitest"],
         pt: {
-          title: "Market Albion Dashboard",
-          desc: "Interface full-stack para análise de preços, lucro e histórico do mercado.",
-          points: ["Filtros avançados por cidade, qualidade e encantamento.", "Gráficos interativos para leitura rápida de oportunidades.", "Fluxo otimizado com cache e fetching estratégico."]
+          title: "Controle de Mensalidades",
+          tagline: "Cobranças, famílias e relatórios num só lugar.",
+          desc: "Sistema interno em uso por uma escola de música para controlar responsáveis, alunos, modalidades e pagamentos mensais.",
+          points: ["Login só para a equipe, com aprovação de funcionários e perfis admin/staff.", "Pagamento conjunto por família, histórico financeiro e pendências.", "Estorno e correção transacionais, relatórios com gráficos e exportação CSV."]
         },
         en: {
-          title: "Market Albion Dashboard",
-          desc: "Full-stack interface for pricing, profit, and market-history analysis.",
-          points: ["Advanced filters by city, quality, and enchantment.", "Interactive charts for quick opportunity reading.", "Optimized flow with strategic cache and fetching."]
+          title: "Tuition Control System",
+          tagline: "Charges, families, and reports in one place.",
+          desc: "Internal tool in use at a music school to manage guardians, students, enrollments, and monthly payments.",
+          points: ["Staff-only login with employee approval and admin/staff roles.", "Family-grouped payments, financial history, and pending tracking.", "Transactional reversal/correction, chart reports, and CSV export."]
+        }
+      },
+      {
+        status: "statusLiveSite",
+        metric: "Next 15",
+        image: "",
+        video: "",
+        mock: { b1: "#2b2520", b2: "#c9a56a", domain: "assispianos.com.br" },
+        repos: [{ label: "", url: "https://github.com/samuca2k18/AssisPianos" }],
+        demo: "https://www.assispianos.com.br/",
+        tech: ["Next.js", "TypeScript", "React 19", "Tailwind", "Framer Motion", "Vercel"],
+        pt: {
+          title: "AssisPianos",
+          tagline: "Desde 1984 cuidando de pianos.",
+          desc: "Site institucional em produção para negócio real de pianos em Fortaleza, com captação via WhatsApp.",
+          points: ["Serviços, trabalhos, processo, diferenciais e FAQ.", "SEO básico com robots/sitemap e imagens otimizadas.", "Componentes em Next.js para atualizar o conteúdo rápido."]
+        },
+        en: {
+          title: "AssisPianos",
+          tagline: "Caring for pianos since 1984.",
+          desc: "Live business website for a real piano company in Fortaleza, focused on WhatsApp lead capture.",
+          points: ["Services, past work, process, differentiators, and FAQ.", "Basic SEO with robots/sitemap and optimized images.", "Next.js components for fast content updates."]
+        }
+      },
+      {
+        status: "statusClient",
+        metric: "CRM + WhatsApp",
+        image: "",
+        video: "",
+        mock: { b1: "#1e3a5f", b2: "#25d366", domain: "IAssis CRM" },
+        repos: [
+          { label: "API", url: "https://github.com/samuca2k18/Aissis_back" },
+          { label: "Front", url: "https://github.com/samuca2k18/IAssis_front" }
+        ],
+        demo: "",
+        tech: ["Python", "FastAPI", "PostgreSQL", "ReportLab", "Evolution API v2", "Docker"],
+        pt: {
+          title: "IAssis CRM + Bot",
+          tagline: "Funil de vendas com bot de WhatsApp.",
+          desc: "CRM comercial com bot de WhatsApp para a operação da Assis Pianos.",
+          points: ["Pipeline de vendas com pontuação de leads.", "Geração automática de PDFs comerciais.", "Bot conversacional com fluxo de estados."]
+        },
+        en: {
+          title: "IAssis CRM + Bot",
+          tagline: "Sales pipeline with a WhatsApp bot.",
+          desc: "Commercial CRM with a WhatsApp bot for the Assis Pianos operation.",
+          points: ["Sales pipeline with lead scoring.", "Automatic generation of business PDFs.", "Conversational bot with a state-machine flow."]
         }
       },
       {
         status: "statusProduction",
         metric: "WebSocket + IaC",
+        image: "",
         video: "assets/soul_surf.mp4",
-        repo: "https://github.com/valentimdev/Soul_Surf_PA2",
+        repos: [{ label: "", url: "https://github.com/valentimdev/Soul_Surf_PA2" }],
         demo: "https://soul-surf-pa-2.vercel.app/",
         tech: ["Java 17", "Spring Boot", "WebSocket/STOMP", "React", "Terraform", "Ansible", "Docker"],
         pt: {
@@ -626,79 +794,52 @@
         }
       },
       {
-        status: "statusLiveSite",
-        metric: "Next 15",
-        video: "",
-        repo: "https://github.com/samuca2k18/AssisPianos",
-        demo: "https://assis-pianos.vercel.app/",
-        tech: ["Next.js", "TypeScript", "React 19", "Tailwind", "Framer Motion", "Vercel"],
+        status: "statusProduction",
+        metric: "100k+ items",
+        image: "",
+        video: "assets/market_albion.mp4",
+        repos: [
+          { label: "API", url: "https://github.com/samuca2k18/Market_Albion_Online" },
+          { label: "Dashboard", url: "https://github.com/samuca2k18/Front_Market_Albion" }
+        ],
+        demo: "https://www.marketalbionbr.com.br/",
+        tech: ["Python", "FastAPI", "PostgreSQL", "React", "TypeScript", "TanStack Query", "Recharts"],
         pt: {
-          title: "AssisPianos Website",
-          desc: "Site institucional em produção para negócio real de pianos, com presença digital e captação via WhatsApp.",
-          points: ["Landing page moderna com catálogo, serviços, galeria e FAQ.", "SEO básico com robots/sitemap e assets otimizados.", "Componentização em Next.js para manutenção rápida do conteúdo."]
+          title: "Albion Market: API + Dashboard",
+          desc: "Plataforma para monitorar preços do mercado do Albion Online, com API própria e painel de análise.",
+          points: ["JWT + PBKDF2 com verificação obrigatória de e-mail.", "Multi-região com cache TTL e alertas por preço alvo.", "Filtros por cidade, qualidade e encantamento, com gráficos de histórico."]
         },
         en: {
-          title: "AssisPianos Website",
-          desc: "Live business website for a real piano operation, focused on digital presence and WhatsApp lead capture.",
-          points: ["Modern landing page with catalog, services, gallery, and FAQ.", "Basic SEO with robots/sitemap and optimized assets.", "Next.js component structure for fast content maintenance."]
-        }
-      },
-      {
-        status: "statusOps",
-        metric: "Supabase RLS",
-        video: "",
-        repo: "https://github.com/samuca2k18/ProjetoLoja",
-        demo: "https://projeto-loja-self-six.vercel.app/",
-        tech: ["React", "Vite", "Supabase Auth", "PostgreSQL", "RLS", "XLSX"],
-        pt: {
-          title: "Controle de Mensalidades",
-          desc: "Sistema interno para escola de música controlar responsáveis, alunos, modalidades e pagamentos mensais.",
-          points: ["Login interno com Supabase Auth e acesso sem cadastro público.", "Pagamentos agrupados por família, histórico financeiro e pendências.", "Relatórios administrativos, estorno, correção de pagamento e exportação CSV/XLSX."]
-        },
-        en: {
-          title: "Tuition Control System",
-          desc: "Internal tool for a music school to manage guardians, students, enrollments, and monthly payments.",
-          points: ["Staff-only login with Supabase Auth and no public signup.", "Family-grouped payments, financial history, and pending-payment tracking.", "Admin reports, reversal/correction flows, and CSV/XLSX export."]
-        }
-      },
-      {
-        status: "statusClient",
-        metric: "CRM + WhatsApp",
-        video: "",
-        repo: "https://github.com/samuca2k18/Aissis_back",
-        demo: "",
-        tech: ["Python", "FastAPI", "PostgreSQL", "ReportLab", "Evolution API v2", "Docker"],
-        pt: {
-          title: "IAssis CRM + Bot",
-          desc: "CRM comercial com bot de WhatsApp para operação de cliente real.",
-          points: ["Pipeline de vendas com scoring de leads.", "Geração automática de PDFs comerciais.", "Bot conversacional com fluxo de estado."]
-        },
-        en: {
-          title: "IAssis CRM + Bot",
-          desc: "Commercial CRM with WhatsApp bot for a real client operation.",
-          points: ["Sales pipeline with lead scoring.", "Automatic generation of business PDFs.", "Conversational bot with state-machine flow."]
+          title: "Albion Market: API + Dashboard",
+          desc: "Platform to monitor Albion Online market prices, with its own API and an analysis dashboard.",
+          points: ["JWT + PBKDF2 with mandatory email verification.", "Multi-region TTL cache and target-price alerts.", "Filters by city, quality, and enchantment, with history charts."]
         }
       },
       {
         status: "statusCase",
         metric: "iOS + Android",
+        image: "",
         video: "",
-        repo: "",
+        mock: { b1: "#2d6f95", b2: "#f4e9d8", domain: "Soul Surf Mobile" },
+        repos: [],
         demo: "",
         tech: ["React Native", "Expo", "Expo Router", "TypeScript", "Jest"],
         pt: {
           title: "Soul Surf Mobile",
+          tagline: "Vem pegar essa onda!",
           desc: "Aplicativo cross-platform conectado ao backend da plataforma Soul Surf.",
           points: ["Experiência mobile completa com autenticação JWT.", "Feed, comentários e chat com foco mobile-first.", "Navegação por arquivos e setup de build com Expo."]
         },
         en: {
           title: "Soul Surf Mobile",
+          tagline: "Come catch this wave!",
           desc: "Cross-platform app connected to Soul Surf backend services.",
-          points: ["Complete mobile experience with JWT authentication.", "Feed, comments, and chat in mobile-first flow.", "File-based routing and Expo build setup."]
+          points: ["Complete mobile experience with JWT authentication.", "Feed, comments, and chat in a mobile-first flow.", "File-based routing and Expo build setup."]
         }
       }
     ];
 
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const state = { lang: "pt", theme: "dark", github: null };
     const el = (id) => document.getElementById(id);
 
@@ -715,6 +856,10 @@
       return I18N[state.lang][key] ?? I18N.pt[key] ?? key;
     }
 
+    function whatsUrl() {
+      return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t("whatsMessage"))}`;
+    }
+
     function applyStaticTexts() {
       document.documentElement.lang = state.lang === "pt" ? "pt-BR" : "en";
       document.querySelectorAll("[data-i18n]").forEach((node) => {
@@ -722,40 +867,72 @@
         node.textContent = t(key);
       });
       el("langBtn").textContent = state.lang === "pt" ? "EN" : "PT";
-      el("themeBtn").textContent = state.theme === "dark" ? "Light" : "Dark";
+      el("langBtn").setAttribute("aria-label", t("langAria"));
+      el("themeBtn").setAttribute("aria-label", t("themeAria"));
+      updateThemeLabel();
+      el("servicesWhats").href = whatsUrl();
+      el("contactWhats").href = whatsUrl();
     }
 
     function renderHeroPanels() {
-      el("heroKpis").innerHTML = t("kpis").map((item) => `
+      const repoCount = state.github ? state.github.profile.public_repos : "—";
+      const kpis = [{ value: repoCount, label: t("kpiRepos") }, ...t("kpis")];
+      el("heroKpis").innerHTML = kpis.map((item) => `
         <article class="kpi"><strong>${safe(item.value)}</strong><span>${safe(item.label)}</span></article>
       `).join("");
 
       el("heroSignals").innerHTML = `
-        <h3>Production Snapshot</h3>
-        ${t("signals").map((s) => `<article class="signal"><b>${safe(s.title)}</b><small>${safe(s.text)}</small></article>`).join("")}
+        <h3>${safe(t("heroSideTitle"))}</h3>
+        ${t("signals").map((s) => {
+          const external = s.href.startsWith("http");
+          return `<a class="signal" href="${safe(s.href)}"${external ? ' target="_blank" rel="noopener"' : ""}><b>${safe(s.title)}</b><small>${safe(s.text)}</small></a>`;
+        }).join("")}
       `;
+    }
+
+    function renderMedia(project, copy) {
+      if (project.image) {
+        return `<div class="project-media"><img src="${safe(project.image)}" alt="${safe(copy.title)}" loading="lazy"></div>`;
+      }
+      if (project.video) {
+        return `<div class="project-media"><video src="${safe(project.video)}" muted loop playsinline preload="none" aria-label="${safe(copy.title)}"${reducedMotion ? " controls" : ""} onerror="this.style.display='none';this.nextElementSibling.classList.remove('is-hidden')"></video><div class="project-fallback is-hidden">${safe(copy.title)}</div></div>`;
+      }
+      if (project.mock) {
+        const { b1, b2, domain } = project.mock;
+        return `
+          <div class="project-media mock" style="--b1:${safe(b1)};--b2:${safe(b2)}" aria-hidden="true">
+            <div class="mock-window">
+              <div class="mock-bar"><i></i><i></i><i></i><span>${safe(domain)}</span></div>
+              <div class="mock-body">
+                <b>${safe(copy.title)}</b>
+                <small>${safe(copy.tagline || copy.desc)}</small>
+                <div class="mock-lines"><span></span><span></span><span></span></div>
+              </div>
+            </div>
+          </div>`;
+      }
+      return `<div class="project-media"><div class="project-fallback">${safe(copy.title)}</div></div>`;
     }
 
     function renderProjects() {
       el("projectsMount").innerHTML = PROJECTS.map((project, index) => {
         const copy = project[state.lang];
         const classes = index < 2 ? "project-card featured" : "project-card";
-        const fallbackMedia = `<div class="project-fallback">${safe(copy.title)}</div>`;
-        const media = project.video
-          ? `<div class="project-media"><video src="${safe(project.video)}" autoplay muted loop playsinline preload="metadata" onerror="this.style.display='none';this.nextElementSibling.classList.remove('is-hidden')"></video><div class="project-fallback is-hidden">${safe(copy.title)}</div></div>`
-          : `<div class="project-media">${fallbackMedia}</div>`;
 
-        const repoBtn = project.repo
-          ? `<a class="mini" href="${safe(project.repo)}" target="_blank" rel="noopener">${safe(t("btnRepo"))}</a>`
+        const repoBtns = project.repos.length
+          ? project.repos.map((repo) => {
+              const label = repo.label ? `${t("btnRepo")} · ${repo.label}` : t("btnRepo");
+              return `<a class="mini" href="${safe(repo.url)}" target="_blank" rel="noopener">${safe(label)}</a>`;
+            }).join("")
           : `<span class="mini" aria-disabled="true">${safe(t("btnPrivate"))}</span>`;
 
         const demoBtn = project.demo
-          ? `<a class="mini" href="${safe(project.demo)}" target="_blank" rel="noopener">${safe(t("btnDemo"))}</a>`
+          ? `<a class="mini primary" href="${safe(project.demo)}" target="_blank" rel="noopener">${safe(t("btnDemo"))} ↗</a>`
           : "";
 
         return `
           <article class="${classes}">
-            ${media}
+            ${renderMedia(project, copy)}
             <div class="project-content">
               <div class="project-meta">
                 <span class="pill">${safe(t(project.status))}</span>
@@ -765,8 +942,25 @@
               <p class="project-desc">${safe(copy.desc)}</p>
               <ul class="project-list">${copy.points.map((point) => `<li>${safe(point)}</li>`).join("")}</ul>
               <div class="chips">${project.tech.map((tech) => `<span class="chip">${safe(tech)}</span>`).join("")}</div>
-              <div class="project-actions">${repoBtn}${demoBtn}</div>
+              <div class="project-actions">${demoBtn}${repoBtns}</div>
             </div>
+          </article>
+        `;
+      }).join("");
+      observeVideos();
+    }
+
+    function renderServices() {
+      el("servicesMount").innerHTML = t("services").map((s) => {
+        const example = s.href
+          ? `<a href="${safe(s.href)}" target="_blank" rel="noopener">${safe(s.example)}</a>`
+          : safe(s.example);
+        return `
+          <article class="service">
+            <span class="service-icon">${ICONS[s.icon] || ""}</span>
+            <h3>${safe(s.title)}</h3>
+            <p>${safe(s.text)}</p>
+            <span class="example">${safe(t("exampleLabel"))} ${example}</span>
           </article>
         `;
       }).join("");
@@ -775,17 +969,6 @@
     function renderStack() {
       el("stackMount").innerHTML = t("stacks").map((item) => `
         <article class="stack-card"><h4>${safe(item.title)}</h4><p>${safe(item.text)}</p></article>
-      `).join("");
-    }
-
-    function renderInsights() {
-      el("insightsMount").innerHTML = t("insights").map((insight) => `
-        <article class="insight">
-          <span class="tag">post</span>
-          <b>${safe(insight.title)}</b>
-          <p>${safe(insight.text)}</p>
-          <small>${safe(insight.cta)}</small>
-        </article>
       `).join("");
     }
 
@@ -843,6 +1026,7 @@
 
         state.github = { profile, repos };
         renderGithub();
+        renderHeroPanels();
       } catch {
         const msg = `<div class="loading">${safe(t("githubError"))}</div>`;
         el("liveStats").innerHTML = msg;
@@ -850,23 +1034,51 @@
       }
     }
 
+    // Vídeos só carregam e tocam quando aparecem na tela (os arquivos têm 10 MB e 25 MB).
+    let videoObserver = null;
+    function observeVideos() {
+      if (reducedMotion) return;
+      if (!videoObserver) {
+        videoObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            const video = entry.target;
+            if (entry.isIntersecting) {
+              video.play().catch(() => {});
+            } else {
+              video.pause();
+            }
+          });
+        }, { threshold: 0.25 });
+      }
+      document.querySelectorAll(".project-media video").forEach((video) => videoObserver.observe(video));
+    }
+
+    function updateThemeLabel() {
+      el("themeBtn").textContent = state.theme === "dark" ? t("themeLight") : t("themeDark");
+    }
+
     function setTheme(theme) {
       state.theme = theme;
       document.documentElement.setAttribute("data-theme", theme);
+      document.querySelector('meta[name="theme-color"]').setAttribute("content", theme === "dark" ? "#071019" : "#edf3f8");
       localStorage.setItem("portfolio-theme", theme);
-      el("themeBtn").textContent = theme === "dark" ? "Light" : "Dark";
+      updateThemeLabel();
     }
 
     function applyLanguage() {
       applyStaticTexts();
       renderHeroPanels();
       renderProjects();
+      renderServices();
       renderStack();
-      renderInsights();
       renderGithub();
     }
 
     function initReveal() {
+      if (reducedMotion) {
+        document.querySelectorAll(".reveal").forEach((node) => node.classList.add("show"));
+        return;
+      }
       const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
